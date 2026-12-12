@@ -11,7 +11,7 @@ const Navbar = () => {
     <nav className='relative z-50' data-aos='fade-down'>
         <div className='container mx-auto px-4 md:px-8 lg:px-16 py-6'>
             <div className='flex items-center justify-between'>
-                <div className='text-black text-2xl font-bold tracking-tight'>
+                <div className='text-white text-2xl font-bold tracking-tight'>
                     Yshopping
                     <span className='text-xs align-top ml-0.5'>@</span>
                 </div>
@@ -40,11 +40,29 @@ const Navbar = () => {
 <button className='hover:opacity-70 transition-opacity relative'><Search size={20}/></button>
 <button className='hover:opacity-70 transition-opacity relative'><ShoppingBag size={20}/><span className='absolute -top-2 -right-2
  rounded-full w-4 h-4 flex items-center justify-center font-bold bg-white text-gray-900 text-xs'>0</span></button>
- <button onClick={()=> setIsMenuOpen( !isMenuOpen)}className='md:hidden hover:opacity-70 transition-opacity'>{!isMenuOpen ? <X size={24}/>:<Menu size={24}/>}</button>
+ <button onClick={()=> setIsMenuOpen( !isMenuOpen)}className='md:hidden hover:opacity-70 transition-opacity'>{!isMenuOpen ?
+  <Menu size={24}/>:<X size={24}/>}</button>
                 </div>
             </div>
             {isMenuOpen && (
-                <div></div>
+                <div className='md:hidden mt-4 pt-4 border-t border-white/20'>
+                    <div className='flex flex-col gap-3 text-white'>
+                        {NavLinks.map((link)=>(
+                            < a href='#' key={link}
+                            onClick={()=>{
+                                setActiveLink(link);
+                                setIsMenuOpen(false);
+                            }}
+                            className={`py-2 relative transition-opacityhover:opacity-70 ${
+                                activeLink === link ? 'opacity-100'
+                                : 'opacity-80'
+                            }`}>
+                                {link}
+                            </a>
+                        ))}
+                    </div>
+
+                </div>
             )}
         </div>
     </nav>
