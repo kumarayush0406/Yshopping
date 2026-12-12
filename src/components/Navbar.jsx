@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Search, ShoppingBag, X,Menu } from 'lucide-react';
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -11,7 +12,7 @@ const Navbar = () => {
         <div className='container mx-auto px-4 md:px-8 lg:px-16 py-6'>
             <div className='flex items-center justify-between'>
                 <div className='text-black text-2xl font-bold tracking-tight'>
-                    Fashion
+                    Eventora
                     <span className='text-xs align-top ml-0.5'>@</span>
                 </div>
                 <div className='hidden md:flex items-center justify-center flex-1'>
@@ -36,10 +37,15 @@ const Navbar = () => {
                     </div>
                 </div>
                 <div className='flex items-center gap-4 text-white'>
-<button className='hover:opacity-70 transition-opacity relative'></button>
-<button className='hover:opacity-70 transition-opacity relative'></button>
+<button className='hover:opacity-70 transition-opacity relative'><Search size={20}/></button>
+<button className='hover:opacity-70 transition-opacity relative'><ShoppingBag size={20}/><span className='absolute -top-2 -right-2
+ rounded-full w-4 h-4 flex items-center justify-center font-bold bg-white text-gray-900 text-xs'>0</span></button>
+ <button onClick={()=> setIsMenuOpen( !isMenuOpen)}className='md:hidden hover:opacity-70 transition-opacity'>{!isMenuOpen ? <X size={24}/>:<Menu size={24}/>}</button>
                 </div>
             </div>
+            {isMenuOpen && (
+                <div></div>
+            )}
         </div>
     </nav>
   )
