@@ -12,7 +12,7 @@ const Navbar = () => {
         <div className='container mx-auto px-4 md:px-8 lg:px-16 py-6'>
             <div className='flex items-center justify-between'>
                 <div className='text-black text-2xl font-bold tracking-tight'>
-                    Eventora
+                    Yshopping
                     <span className='text-xs align-top ml-0.5'>@</span>
                 </div>
                 <div className='hidden md:flex items-center justify-center flex-1'>
