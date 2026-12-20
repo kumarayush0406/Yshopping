@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import Navbar from './Navbar'
-import pairGlasses from '../assets/pairGlasses.avif'
-import blackGlasses from '../assets/blackGlasses.avif'
-import goldenGlasses from '../assets/goldenGlasses.avif'
+import purseGlasses from '../assets/purseGlasses.png'
+import jerseyGlasses from '../assets/jerseyGlasses.png'
+import shoeGlasses from '../assets/shoeGlasses.png'
 
 const Hero = () => {
 
@@ -11,17 +11,17 @@ const Hero = () => {
   const slides = [
          {
           bgColor:'bg-violet-500',
-          image:pairGlasses,
+          image:purseGlasses,
           alt: 'Fashion model 1'
          },
            {
-          bgColor:'bg-red-500',
-          image:blackGlasses,
+          bgColor:'bg-blue-500',
+          image:jerseyGlasses,
           alt: 'Fashion model 2'
          },
            {
-          bgColor:'bg-green-500',
-          image:goldenGlasses,
+          bgColor:'bg-red-500',
+          image:shoeGlasses,
           alt: 'Fashion model 3'
          },
   ];
@@ -45,6 +45,13 @@ data-aos-duration='1500'>
   <span className='text-[4rem] md:text-[12rem] lg:text-[17rem] font-black text-black/20 select-none whitespace-nowrap animate-pulse'>
     Fashion
   </span>
+</div>
+<div className='relative z-10 animate-float'
+data-aos='zoom-in'
+data-aos-duration='1200'
+data-aos-delay='300'>
+ <img src={currentSlide.image} alt={currentSlide.alt}className='w-60 h-60 sm:w-72 sm:w-72 md:w-80 md:h-80 lg:w-120 lg:h-120 -rotate-12 
+ transition-all  duration-700 hover:scale-105 object-cover cursor-pointer relative z-10' />
 </div>
 </div>
       </div>
