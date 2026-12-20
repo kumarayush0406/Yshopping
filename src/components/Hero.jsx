@@ -10,7 +10,7 @@ const Hero = () => {
 
   const slides = [
          {
-          bgColor:'bg-orange-500',
+          bgColor:'bg-violet-500',
           image:pairGlasses,
           alt: 'Fashion model 1'
          },
@@ -37,6 +37,17 @@ const currentSlide = slides[currentIndex];
   return (
     <div className={`min-h-screen transition-colors duration-1000 overflow-hidden ${currentSlide.bgColor}`}>
       <Navbar/>
+      <div className='container mx-auto px-4 md:px-8 lg:px-16 h-[calc(90vh-80px)] flex items-center justify-center'>
+<div className='relative group w-full flex justify-center items-center'>
+<div className='absolute inset-0 flex items-center justify-center pointer-events-none'
+data-aos='fade-up'
+data-aos-duration='1500'>
+  <span className='text-[4rem] md:text-[12rem] lg:text-[17rem] font-black text-black/20 select-none whitespace-nowrap animate-pulse'>
+    Fashion
+  </span>
+</div>
+</div>
+      </div>
     </div>
   )
 }
